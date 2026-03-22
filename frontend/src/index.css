@@ -1,0 +1,77 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #FF4D4D;
+  --color-secondary: #FFB84D;
+}
+
+:root {
+  font-family: Inter, system-ui, Avenir, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  font-weight: 400;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  background-color: #000000; /* Solid black base */
+  color: #ffffff;
+}
+
+#root {
+  width: 100%;
+}
+
+/* Background with very low opacity and blur to keep content clear */
+.full-bg-restaurant {
+  position: relative;
+  min-height: 100vh;
+  background-color: #000000;
+}
+
+.full-bg-restaurant::before {
+  content: "";
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background-image: linear-gradient(rgba(0, 0, 0, 0.85), rgba(0, 0, 0, 0.85)), url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1920&q=80');
+  background-size: cover;
+  background-position: center;
+  background-attachment: fixed;
+  filter: blur(4px); /* Slight blur to reduce visual noise */
+  z-index: -1;
+}
+
+/* SOLID cards for maximum readability */
+.content-card {
+  @apply bg-[#111111] border border-[#333333] shadow-[0_10px_30px_rgba(0,0,0,1)];
+}
+
+/* High contrast text styles */
+.text-item-name {
+  @apply text-white font-black uppercase tracking-wider text-2xl;
+}
+
+.text-category-name {
+  @apply text-primary font-black uppercase tracking-widest;
+}
+
+.text-price {
+  @apply text-secondary font-black;
+}
+
+/* Ensure images are visible but sized correctly */
+.food-img {
+  @apply w-full h-full object-cover rounded-xl;
+}
+
+.img-container-small {
+  @apply w-24 h-24 flex-shrink-0;
+}
+
+.img-container-category {
+  @apply w-40 h-20 flex-shrink-0;
+}
